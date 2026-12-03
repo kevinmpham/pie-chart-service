@@ -11,10 +11,8 @@ app.use(express.json());
 
 const port = process.env.PORT || 5002;
 
-app.get('/piechart/:month/:year', (req, res) => {
-    // Handle pie chart data request
-});
+app.use('/api/pie-chart', createPieChartRouter());
 
 app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
+    console.log(`Pie chart service is running on port ${port}`);
 });
